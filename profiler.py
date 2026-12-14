@@ -77,8 +77,11 @@ logger.info(
     f"Initial Memory Usage: {initial_memory['rss'] / 1024 / 1024:.2f} MB RSS, {initial_memory['vms'] / 1024 / 1024:.2f} MB VMS"
 )
 
-# Import main after setting sys.argv (needed by the cProfile.run() string below)
+# Import main after setting sys.argv (needed by the cProfile.run() string below).
+# Connecting happens here, not at import.
 import main  # noqa: E402,F401
+
+main.config.configure(main.config.parse_args())
 
 logger.info("Profiling main.py (dev.json / default dev)")
 

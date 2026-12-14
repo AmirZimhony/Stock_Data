@@ -13,9 +13,6 @@ from logging_config import get_logger
 from stock_functions import get_aggregate_counts, reset_aggregate_counts
 from yfinance_scraper import run_daily, run_weekly
 
-args = config.parse_args()
-config.configure(args)
-
 logger = get_logger(__name__)
 
 
@@ -76,4 +73,6 @@ def main():
 
 
 if __name__ == "__main__":
+    args = config.parse_args()
+    config.configure(args)
     main()
