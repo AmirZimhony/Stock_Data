@@ -85,7 +85,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: amiroz/projects:stock_data_pr_${{ github.event.number }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/projects:stock_data_pr_${{ github.event.number }}
 
   # Retag the PR image as latest after merge (no rebuild).
   promote-latest:
@@ -122,5 +122,5 @@ jobs:
       - name: Retag PR image as latest
         run: |
           docker buildx imagetools create \
-            --tag amiroz/projects:stock_data_latest \
-            "amiroz/projects:stock_data_pr_${{ steps.pr.outputs.number }}"
+            --tag ${{ secrets.DOCKERHUB_USERNAME }}/projects:stock_data_latest \
+            "${{ secrets.DOCKERHUB_USERNAME }}/projects:stock_data_pr_${{ steps.pr.outputs.number }}"

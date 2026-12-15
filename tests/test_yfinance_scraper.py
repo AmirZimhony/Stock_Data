@@ -608,6 +608,7 @@ def import_main(monkeypatch, argv):
     monkeypatch.setattr(sys, "argv", ["main.py", *argv])
     sys.modules.pop("main", None)
     main_mod = importlib.import_module("main")
+    config.configure(config.parse_args())
     gauges = []
     monkeypatch.setattr(
         main_mod.stocker_metrics, "gauge", lambda *args, **kwargs: gauges.append(args)

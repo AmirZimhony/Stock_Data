@@ -80,17 +80,10 @@ Missing text fields are `-`. A missing `change`, `volume` or `price` is `None` (
 ├── dev.json              # Local dev settings (no --env)
 ├── yfinance_scraper.py   # Universe, Yahoo quotes and profiles, document formatting
 ├── stock_functions.py    # MongoDB writer (rising days) and profile updates
-├── legacy_finviz.py      # Former Finviz scraper, reference and rollback only
 ├── logging_config.py     # Logging configuration
 └── tests/
-    ├── test_yfinance_scraper.py           # Schema, formats, universe, failures, writes, CLI
-    ├── test_legacy_finviz.py              # Legacy Finviz parser
-    └── test_legacy_finviz_reliability.py  # Legacy Finviz pacing and retries
+    └── test_yfinance_scraper.py           # Schema, formats, universe, failures, writes, CLI
 ```
-
-## Legacy Finviz scraper
-
-`legacy_finviz.py` keeps the Finviz screener scraper unchanged. It is not on the active path. `legacy_finviz.run(collection, max_workers, end_index)` is the former `main.py` loop and needs `nasdaq_scraping_url` and `proxy_url`. The simplest rollback is to deploy the previous image tag.
 
 ## Docker
 
@@ -121,8 +114,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every push/PR to `main`:
 - **lint**: `ruff check` / `ruff format --check`
 - **test**: `pytest`
 - **secret-scan**: `gitleaks`
-- **docker-build**: on PRs only, pushes `amiroz/projects:stock_data_pr_<PR#>`
-- **promote-latest**: on merge to `main`, retags that PR image to `amiroz/projects:stock_data_latest`
+- **docker-build**: on PRs only, pushes `$DOCKERHUB_USERNAME/projects:stock_data_pr_<PR#>`
+- **promote-latest**: on merge to `main`, retags that PR image to `$DOCKERHUB_USERNAME/projects:stock_data_latest`
 
 Repo secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`.
 
@@ -131,8 +124,7 @@ Repo secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`.
 - `yfinance` - Yahoo Finance client
 - `pymongo` - MongoDB operations
 - `python-dotenv` - loads `.env`
-- `requests` - symbol directory downloads (and the legacy scraper)
-- `beautifulsoup4` - legacy Finviz HTML parsing
+- `requests` - symbol directory downloads
 - `pandas`, `numpy` - yfinance dependencies
 - `pytest` - test runner
 - `stocker_metrics` - run gauges over DogStatsD (`stocks.read`, `stocks.inserted`, `stocks.updated`; weekly `profiles.fetched`, `profiles.updated`)

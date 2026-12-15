@@ -3,6 +3,8 @@
 --mode and --limit apply in both cases (CLI overrides dev.json).
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import os

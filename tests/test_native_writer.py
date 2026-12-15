@@ -146,7 +146,7 @@ def test_missing_values_are_null_and_zero_stays_zero(monkeypatch):
 
 
 def test_legacy_string_records_are_written_as_numbers(monkeypatch):
-    """legacy_finviz still hands the writer display strings."""
+    """Display-string change and volume are stored as numbers."""
     _freeze_now(monkeypatch, TODAY)
     collection = RecordingCollection()
     record = _document()
